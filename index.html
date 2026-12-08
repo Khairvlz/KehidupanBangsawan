@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LPJ Seksi Bidang Kehidupan Berbangsa OSIS SMK 3 Perguruan Cikini">
+  <title>sekbid_kehidupan_bangsawan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <canvas id="particles"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="active">Beranda</a>
+    <a href="#alur">Alur</a>
+    <a href="#program">Program</a>
+    <a href="#evaluasi">Evaluasi</a>
+    <a href="#naskah">Naskah</a>
+    <a href="#tanya-jawab">Tanya Jawab</a>
+    <a href="#revisi">Revisi</a>
+    <button class="theme-toggle" id="themeToggle" title="Ganti tema">☾</button>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="home">
+    <div class="container">
+      <span class="badge"><i></i> Laporan Pertanggungjawaban</span>
+
+      <h1>Sekbid <span class="gradient-text">Kehidupan Berbangsa</span></h1>
+
+      <p class="typing">
+        <span id="typingText"></span><span class="caret"></span>
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-number" data-count="6">0</div>
+          <small>Program kerja</small>
+        </div>
+        <div class="stat">
+          <div class="stat-number" data-count="5">0</div>
+          <small>Terlaksana</small>
+        </div>
+        <div class="stat">
+          <div class="stat-number" data-count="1">0</div>
+          <small>Belum terlaksana</small>
+        </div>
+        <div class="stat">
+          <div class="stat-number" data-count="83" data-suffix="%">0</div>
+          <small>Capaian</small>
+        </div>
+      </div>
+
+      <p class="hero-author">
+        Disampaikan oleh <b>Muhammad Khairul Azam</b> · OSIS SMK 3 Perguruan Cikini ·
+        Periode April 2026 – Januari 2027
+      </p>
+    </div>
+    <div class="scroll-hint"></div>
+  </header>
+
+  <main>
+    <!-- ============ ALUR SIDANG ============ -->
+    <section class="section" id="alur">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">01 · Sidang Pleno</div>
+          <h2>Alur Sidang Pleno</h2>
+          <p class="lead">
+            Forum untuk menyampaikan dan mempertanggungjawabkan hasil kerja selama satu periode.
+            Urutan pastinya bisa berbeda sesuai aturan OSIS sekolah.
+          </p>
+        </div>
+
+        <div class="flow reveal" id="flowList"></div>
+
+        <div class="card reveal note">
+          <b>Ingat:</b>
+          presentasi bukan sekadar membaca dokumen. Jelaskan apa yang sudah dikerjakan,
+          apa yang belum, dan apa evaluasinya.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRAM KERJA ============ -->
+    <section class="section" id="program">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">02 · Isi LPJ</div>
+          <h2>Program Kerja</h2>
+          <p class="lead">Enam program kerja: lima terlaksana, satu tidak. Arahkan kursor ke kartu untuk efek 3D.</p>
+        </div>
+
+        <div class="filters reveal" id="programFilters">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="done">Terlaksana</button>
+          <button class="filter-btn" data-filter="failed">Tidak terlaksana</button>
+        </div>
+
+        <div class="program-grid reveal" id="programGrid"></div>
+
+        <div class="alert reveal">
+          <b>Catatan evaluasi:</b>
+          program poster Hari Pramuka menjadi pelajaran agar timeline dan pengecekan tanggal
+          dilakukan lebih awal.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVALUASI ============ -->
+    <section class="section" id="evaluasi">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">03 · Refleksi</div>
+          <h2>Evaluasi Pelaksanaan</h2>
+          <p class="lead">Apa yang berjalan baik, apa kendalanya, dan apa saran untuk kepengurusan berikutnya.</p>
+        </div>
+
+        <div class="grid-3" id="evaluationGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ NASKAH ============ -->
+    <section class="section" id="naskah">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">04 · Presentasi</div>
+          <h2>Naskah Presentasi</h2>
+          <p class="lead">
+            Jangan dibaca terlalu cepat. Aktifkan mode latihan untuk menyorot paragraf satu per satu
+            seperti teleprompter.
+          </p>
+        </div>
+
+        <div class="script reveal">
+          <div class="script-bar">
+            <div>
+              <h3>Naskah LPJ · Sekbid Kehidupan Berbangsa</h3>
+              <small id="wordCount"></small>
+            </div>
+            <div class="script-actions">
+              <span class="timer" id="timer">00:00</span>
+              <button class="btn btn-primary" id="practiceBtn">▶ Mode latihan</button>
+              <button class="btn" id="nextBtn" hidden>Berikutnya ↓</button>
+              <button class="btn" id="copyBtn">Salin</button>
+            </div>
+          </div>
+
+          <div class="script-body" id="scriptBody">
+            <p class="strong">Assalamu'alaikum warahmatullahi wabarakatuh.</p>
+            <p>Selamat pagi/siang, salam sejahtera untuk kita semua.</p>
+            <p>Yang saya hormati pimpinan sidang, Pembina OSIS, serta teman-teman peserta sidang pleno yang saya hormati.</p>
+            <p>Perkenalkan, saya Muhammad Khairul Azam, selaku Ketua Seksi Bidang Kehidupan Berbangsa OSIS SMK 3 Perguruan Cikini.</p>
+            <p>Pada kesempatan kali ini, saya akan menyampaikan Laporan Pertanggungjawaban Seksi Bidang Kehidupan Berbangsa untuk periode April 2026 sampai Januari 2027.</p>
+
+            <div class="part">Pertama · Program kerja</div>
+            <p>Selama periode ini, Seksi Bidang Kehidupan Berbangsa memiliki enam program kerja.</p>
+            <p>Program pertama adalah pengawasan upacara yang dilaksanakan setiap hari Senin. Tujuannya untuk meningkatkan kedisiplinan siswa, khususnya dalam penggunaan atribut upacara.</p>
+            <p>Program kedua adalah quiz yang dilaksanakan setiap dua minggu sekali melalui Instagram OSIS. Kegiatan ini bertujuan menambah wawasan dan pengetahuan siswa.</p>
+            <p>Program ketiga adalah video edukasi yang dilaksanakan setiap satu bulan sekali untuk memperkenalkan tugas dan fungsi Seksi Bidang Kehidupan Berbangsa.</p>
+            <p>Program keempat adalah membantu mengajar dan mengawasi siswa pada saat latihan upacara setiap hari Jumat agar pelaksanaan upacara dapat berjalan dengan baik.</p>
+            <p>Program kelima adalah pembuatan poster pada acara kemerdekaan yang bertujuan menumbuhkan rasa cinta tanah air, persatuan, dan toleransi.</p>
+            <p>Dari enam program kerja tersebut, terdapat lima program yang terlaksana dan satu program yang belum terlaksana.</p>
+            <p>Program yang belum terlaksana adalah poster Hari Pramuka. Hal ini disebabkan oleh kesalahan dalam penempatan tanggal sehingga persiapannya terlambat.</p>
+
+            <div class="part">Kedua · Evaluasi</div>
+            <p>Selama pelaksanaan program kerja, terdapat beberapa hal yang berjalan baik, seperti koordinasi antaranggota, penggunaan anggaran sesuai kebutuhan, serta antusiasme peserta dalam mengikuti kegiatan.</p>
+            <p>Namun, kami juga menghadapi beberapa kendala, di antaranya bentroknya jadwal kegiatan dengan kegiatan sekolah, keterbatasan anggaran, serta komunikasi antaranggota yang terkadang kurang cepat dalam tahap persiapan.</p>
+            <p>Untuk periode berikutnya, kami menyarankan agar penyusunan timeline dilakukan lebih awal, pembagian tugas dibuat lebih jelas, serta dokumentasi dan pencatatan pengeluaran dilakukan secara lebih teratur.</p>
+
+            <div class="part">Penutup</div>
+            <p>Demikian laporan pertanggungjawaban dari Seksi Bidang Kehidupan Berbangsa yang dapat saya sampaikan.</p>
+            <p>Kami menyadari bahwa masih terdapat kekurangan dalam pelaksanaan program kerja. Oleh karena itu, kami berharap laporan ini dapat menjadi bahan evaluasi dan perbaikan untuk periode selanjutnya.</p>
+            <p>Terima kasih atas perhatian teman-teman dan seluruh peserta sidang.</p>
+            <p class="strong">Wassalamu'alaikum warahmatullahi wabarakatuh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TANYA JAWAB ============ -->
+    <section class="section" id="tanya-jawab">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">05 · Simulasi</div>
+          <h2>Antisipasi Tanya Jawab</h2>
+          <p class="lead">
+            Peserta sidang bisa saja mengkritik atau mempertanyakan isi LPJ.
+            Klik pertanyaan untuk melihat jawaban.
+          </p>
+        </div>
+
+        <div class="qa-list reveal" id="qaList"></div>
+      </div>
+    </section>
+
+    <!-- ============ REVISI ============ -->
+    <section class="section" id="revisi">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">06 · Sebelum sidang</div>
+          <h2>Revisi &amp; Bukti Pendukung</h2>
+          <p class="lead">Klik tiap poin untuk menandainya selesai. Progres tersimpan di browser kamu.</p>
+        </div>
+
+        <div class="checklist reveal" id="checklist"></div>
+
+        <div class="progress reveal"><div id="progressBar"></div></div>
+        <p class="progress-label" id="progressLabel"></p>
+      </div>
+    </section>
+
+    <!-- ============ TIPS ============ -->
+    <section class="section">
+      <div class="container reveal">
+        <div class="tips">
+          <div class="kicker center">Tips terakhir</div>
+          <h2>Jangan takut dikritik.</h2>
+          <p>
+            Sidang adalah forum evaluasi. Kalau ada kesalahan, akui dengan tenang dan jelaskan
+            perbaikannya. Itu tanda pemimpin yang bertanggung jawab.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    LPJ Sekbid Kehidupan Berbangsa · OSIS SMK 3 Perguruan Cikini
+  </footer>
+
+  <button class="back-to-top" id="backToTop">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
